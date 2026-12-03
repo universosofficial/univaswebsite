@@ -1,0 +1,641 @@
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-white);
+  padding-top: 4rem;
+}
+
+.hero__heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem 4.5rem;
+}
+
+.hero__tagline {
+  margin: 0;
+  color: var(--color-muted-black);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+.hero__heading h1 {
+  max-width: 100%;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-hero-mobile);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+.hero__heading em {
+  color: var(--color-emerald);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.hero__mobile-break {
+  display: initial;
+}
+
+.hero__visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: clip;
+  padding: 2rem 0 3.5rem;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.hero__carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52%;
+  height: 34vh;
+  min-height: 14rem;
+  max-height: 30rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-card {
+  position: absolute;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid rgb(7 30 20 / 8%);
+  border-radius: var(--radius-video-mobile);
+  overflow: hidden;
+  background: #111111;
+  cursor: pointer;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 22px 48px rgb(7 30 20 / 13%);
+}
+
+.hero-card__overlay {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+
+/* Rock-Steady Bending Spoons Horizontal [Logo + Name] Lockups */
+.bs-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: 88%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card:hover .bs-lockup {
+  transform: scale(1.05);
+}
+
+.bs-lockup--light {
+  color: #ffffff;
+  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 35%));
+}
+
+.bs-lockup--dark {
+  color: #111317;
+}
+
+.bs-lockup__wd-mark {
+  width: clamp(2rem, 3.2vw, 2.75rem);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.bs-lockup__wd-mark.is-light {
+  filter: brightness(0) invert(1);
+}
+
+.bs-lockup__wd-mark.is-dark {
+  filter: brightness(0);
+}
+
+.bs-lockup__callme {
+  width: 78%;
+  max-width: 12.5rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.bs-lockup__callme--white {
+  filter: brightness(0) invert(1);
+}
+
+.bs-lockup__wws-icon {
+  width: clamp(1.9rem, 3vw, 2.55rem);
+  height: clamp(1.9rem, 3vw, 2.55rem);
+  flex-shrink: 0;
+}
+
+.bs-lockup__vh-icon {
+  width: clamp(1.95rem, 3.1vw, 2.65rem);
+  height: clamp(1.95rem, 3.1vw, 2.65rem);
+  flex-shrink: 0;
+}
+
+.bs-lockup__text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: left;
+}
+
+.bs-lockup__text--wd {
+  font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+  letter-spacing: -0.045em;
+}
+
+.bs-lockup__text--wws {
+  font-size: clamp(1.05rem, 1.75vw, 1.65rem);
+  letter-spacing: -0.035em;
+}
+
+.bs-lockup__text--vh {
+  font-size: clamp(1.2rem, 1.95vw, 1.85rem);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* Airtable-style clean geometric snap on icon mark */
+.bs-icon-snap {
+  animation: bsIconSnap 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ─── BACKDROPS ─── */
+.bs-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bs-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 32%);
+}
+
+.bs-scrim--warm {
+  background: rgb(18 14 10 / 28%);
+}
+
+.bs-scrim--soft {
+  background: rgb(0 0 0 / 18%);
+}
+
+/* 1. Multi-Cut Documentary / Editorial Film Montages (Komoot / Brightcove / Vimeo) */
+.bs-cut,
+.bs-cut3 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* 4-cut loop (8s total, 2s per scene with crisp film cut & gentle push-in) */
+.bs-cut--1 { animation: bsCut4 8s linear 0s infinite; }
+.bs-cut--2 { animation: bsCut4 8s linear 2s infinite; }
+.bs-cut--3 { animation: bsCut4 8s linear 4s infinite; }
+.bs-cut--4 { animation: bsCut4 8s linear 6s infinite; }
+
+/* 3-cut loop (7.5s total, 2.5s per scene) */
+.bs-cut3--1 { animation: bsCut3 7.5s linear 0s infinite; }
+.bs-cut3--2 { animation: bsCut3 7.5s linear 2.5s infinite; }
+.bs-cut3--3 { animation: bsCut3 7.5s linear 5s infinite; }
+
+/* Brief Vimeo-style solid brand color hold between montage cycles */
+.bs-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: bsBrandBeat 8s linear infinite;
+}
+
+.bs-flash--wd {
+  background: #2e84b8;
+}
+
+/* 2. Remini-style Crisp Vertical Split-Screen Wipe */
+.bs-remini-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.bs-remini-img--before {
+  filter: saturate(0.28) contrast(0.92) brightness(0.84) sepia(0.16);
+}
+
+.bs-remini-after-wrap {
+  position: absolute;
+  inset: 0;
+  animation: bsReminiClip 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.bs-remini-img--after {
+  filter: saturate(1.18) contrast(1.06) brightness(1.02);
+}
+
+.bs-remini-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgb(0 0 0 / 35%);
+  animation: bsReminiLine 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* 3. WeTransfer-style Flat Matte Kinetic Card → Progress Ring Sequence */
+.bs-bg--wt-cobalt {
+  background: #233282;
+}
+
+.bs-bg--wt-violet {
+  background: #4b26a6;
+}
+
+.bs-wt-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.bs-wt-folder {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 46%;
+  height: 24%;
+  border-radius: 0.75rem 0.75rem 0.9rem 0.9rem;
+  background: #5c73ff;
+  transform: translateX(-50%);
+  animation: bsWtFolder 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.bs-wt-folder::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 44%;
+  height: 14px;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background: #5c73ff;
+}
+
+.bs-wt-folder--violet,
+.bs-wt-folder--violet::before {
+  background: #8b5cf6;
+}
+
+.bs-wt-cards {
+  position: absolute;
+  inset: 0;
+}
+
+.bs-wt-doc {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 3.8rem;
+  height: 4.3rem;
+  border-radius: 0.7rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #141826;
+  animation: bsWtDoc 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.bs-wt-doc--a {
+  background: #c084fc;
+  --dx: -120%;
+  --dy: -155%;
+  --rot: -13deg;
+}
+
+.bs-wt-doc--b {
+  background: #d3efab;
+  --dx: -50%;
+  --dy: -175%;
+  --rot: 2deg;
+  animation-delay: 0.08s;
+}
+
+.bs-wt-doc--c {
+  background: #93c5fd;
+  --dx: 22%;
+  --dy: -150%;
+  --rot: 14deg;
+  animation-delay: 0.16s;
+}
+
+.bs-wt-doc--v1 { background: #f9a8d4; }
+.bs-wt-doc--v2 { background: #c7ff9f; }
+.bs-wt-doc--v3 { background: #a5b4fc; }
+
+.bs-wt-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 18px solid #eef2ff;
+  border-left-color: #4f6bff;
+  border-bottom-color: #4f6bff;
+  opacity: 0;
+  animation: bsWtRing 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.bs-wt-ring--violet {
+  border-color: #f3e8ff;
+  border-left-color: #9364ff;
+  border-bottom-color: #9364ff;
+}
+
+/* 4. Evernote-style Matte Charcoal with Painterly Out-of-Focus Corner Shapes */
+.bs-bg--evernote {
+  background: #141414;
+}
+
+.bs-corner {
+  position: absolute;
+  border-radius: 36% 64% 58% 42% / 44% 52% 48% 56%;
+  filter: blur(18px);
+  opacity: 0.9;
+}
+
+.bs-corner--tl {
+  width: 58%;
+  height: 44%;
+  top: -16%;
+  left: -18%;
+  animation: bsCornerTL 7s ease-in-out infinite alternate;
+}
+
+.bs-corner--tr {
+  width: 48%;
+  height: 36%;
+  top: -6%;
+  right: -18%;
+  animation: bsCornerTR 6.4s ease-in-out infinite alternate;
+}
+
+.bs-corner--br {
+  width: 68%;
+  height: 46%;
+  bottom: -18%;
+  right: -12%;
+  animation: bsCornerBR 7.6s ease-in-out infinite alternate;
+}
+
+.bs-corner--lavender { background: #9b8df2; }
+.bs-corner--amber { background: #f59e0b; }
+.bs-corner--mint { background: #6ee7b7; }
+.bs-corner--cobalt { background: #3b82f6; }
+.bs-corner--sky { background: #38bdf8; }
+.bs-corner--lime { background: #c7ff9f; }
+
+/* 5. Airtable / Eventbrite / AOL Minimal Solid Brand Cards */
+.bs-bg--ivory {
+  background: #f8f7f3;
+}
+
+.bs-bg--emerald {
+  background: #059669;
+}
+
+.bs-bg--wd-sky {
+  background: #2d87bc;
+}
+
+.bs-bg--pale-mint {
+  background: #e6f6ee;
+}
+
+.bs-flat-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 38%);
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  animation: bsFlatPulse 4.2s cubic-bezier(0.16, 0.72, 0.3, 1) infinite;
+}
+
+.bs-flat-ring--2 {
+  animation-delay: 2.1s;
+}
+
+.bs-aol-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgb(255 255 255 / 16%) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: bsSweep 4.8s ease-in-out infinite;
+}
+
+.bs-mint-wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(5 150 105 / 8%);
+  transform: translate(-50%, -50%);
+  animation: bsSoftScale 4.4s ease-in-out infinite;
+}
+
+/* ─── KEYFRAMES ─── */
+@keyframes bsCut4 {
+  0% { opacity: 0; transform: scale(1.02); }
+  2% { opacity: 1; transform: scale(1.03); }
+  23% { opacity: 1; transform: scale(1.1); }
+  25%, 100% { opacity: 0; transform: scale(1.11); }
+}
+
+@keyframes bsCut3 {
+  0% { opacity: 0; transform: scale(1.02); }
+  3% { opacity: 1; transform: scale(1.03); }
+  31% { opacity: 1; transform: scale(1.11); }
+  34%, 100% { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes bsBrandBeat {
+  0%, 84%, 100% { opacity: 0; }
+  86%, 98% { opacity: 1; }
+}
+
+@keyframes bsReminiClip {
+  0%, 100% { clip-path: inset(0 72% 0 0); }
+  50% { clip-path: inset(0 22% 0 0); }
+}
+
+@keyframes bsReminiLine {
+  0%, 100% { left: 28%; }
+  50% { left: 78%; }
+}
+
+@keyframes bsWtFolder {
+  0%, 38% { opacity: 1; transform: translateX(-50%) scale(1); }
+  48%, 88% { opacity: 0; transform: translateX(-50%) scale(0.75) translateY(20px); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@keyframes bsWtDoc {
+  0%, 8% { opacity: 0; transform: translate(-50%, 10%) scale(0.5); }
+  18%, 38% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
+  48%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+}
+
+@keyframes bsWtRing {
+  0%, 42% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(0deg); }
+  56%, 76% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(220deg); }
+  86%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8) rotate(360deg); }
+}
+
+@keyframes bsCornerTL {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(12%, 14%) rotate(18deg); }
+}
+
+@keyframes bsCornerTR {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-14%, 18%) rotate(-20deg); }
+}
+
+@keyframes bsCornerBR {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-12%, -14%) rotate(16deg); }
+}
+
+@keyframes bsIconSnap {
+  0%, 62%, 100% { transform: scale(1) rotate(0deg); }
+  74% { transform: scale(1.12, 0.92) rotate(-6deg); }
+  84% { transform: scale(0.95, 1.06) rotate(3deg); }
+}
+
+@keyframes bsFlatPulse {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.5); }
+}
+
+@keyframes bsSweep {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes bsSoftScale {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.9; }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    justify-content: space-around;
+    padding-top: 5rem;
+  }
+
+  .hero__heading {
+    padding: 5.5rem 0 0;
+  }
+
+  .hero__heading h1 {
+    font-size: var(--font-size-hero);
+  }
+
+  .hero__mobile-break {
+    display: none;
+  }
+
+  .hero__visual {
+    padding: 5.5rem 0 6.5rem;
+  }
+
+  .hero__carousel {
+    width: 24%;
+    min-width: 14rem;
+    max-width: 21rem;
+    height: 35vh;
+  }
+
+  .hero-card {
+    border-radius: var(--radius-video-desktop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-cut,
+  .bs-cut3,
+  .bs-flash,
+  .bs-remini-after-wrap,
+  .bs-remini-line,
+  .bs-wt-folder,
+  .bs-wt-doc,
+  .bs-wt-ring,
+  .bs-corner,
+  .bs-icon-snap,
+  .bs-flat-ring,
+  .bs-aol-sweep,
+  .bs-mint-wave {
+    animation: none;
+  }
+
+  .bs-cut--1,
+  .bs-cut3--1 {
+    opacity: 1;
+  }
+}

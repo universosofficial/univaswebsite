@@ -1,0 +1,175 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/assets/fonts/instrument-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/assets/fonts/instrument-serif-regular-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fragment Mono';
+  src: url('/assets/fonts/fragment-mono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* UnivasOS 50% White / 30% Logo Green / 20% Ink & App Accents System */
+  --color-white: #ffffff;
+  --color-paper: #f7faf8;
+  --color-black: #091811;
+  --color-ink: #091811;
+  --color-forest: #071e14;
+  --color-forest-card: #0c2b1d;
+  --color-forest-deep: #05130c;
+  --color-emerald: #058c52;
+  --color-accent: #c7ff9f;
+  --color-charcoal: #071e14;
+
+  --color-nav-overlay: rgb(7 30 20 / 78%);
+  --color-nav-overlay-light: rgb(255 255 255 / 84%);
+  --color-nav-divider: rgb(199 255 159 / 12%);
+  --color-nav-divider-light: rgb(7 30 20 / 8%);
+  --color-subtle-black: rgb(7 30 20 / 7%);
+  --color-subtle-white: rgb(255 255 255 / 16%);
+  --color-overlay-black: rgb(7 30 20 / 42%);
+  --color-muted-white: rgb(236 250 242 / 68%);
+  --color-muted-black: rgb(9 24 17 / 70%);
+
+  /* UnivasOS Product Card Fills (20% App Accents) */
+  --color-watchdog: #72e5ff;
+  --color-callme: #d3efab;
+  --color-wws: #5867ed;
+  --color-virtual-human: #efe9fe;
+
+  /* Typography */
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Fragment Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --font-size-base: 1rem;
+  --font-size-hero-mobile: 2.8125rem;
+  --font-size-hero: clamp(4.1875rem, 6.95vw, 6.25rem);
+  --font-size-metric-mobile: 2.85rem;
+  --font-size-metric: clamp(4.5rem, 6.8vw, 7.8125rem);
+  --font-size-metric-value-mobile: 4.1875rem;
+  --font-size-metric-value: clamp(6.5rem, 10vw, 11.5625rem);
+  --font-size-metric-plus: clamp(5rem, 7.8vw, 9.0625rem);
+  --font-size-metric-label: clamp(1.375rem, 2.2vw, 2rem);
+  --font-size-section-mobile: 2.25rem;
+  --font-size-section: 4.1875rem;
+  --font-size-editorial: 1.95rem;
+  --font-size-editorial-desktop: clamp(2.85rem, 4.3vw, 4rem);
+  --font-size-tool: 2.625rem;
+  --font-size-metadata: 0.9375rem;
+  --font-size-action: 1.0625rem;
+
+  --line-height-base: 1.5;
+  --line-height-heading: 1;
+  --line-height-metric-mobile: 1.15;
+  --line-height-metric: 0.93;
+  --line-height-section: 0.93;
+  --line-height-editorial: 1.4;
+  --line-height-editorial-desktop: 1.2;
+  --line-height-metric-label: 1.38;
+
+  /* Spacing rhythm */
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-25: 6.25rem;
+  --space-26: 6.5rem;
+  --space-30: 7.5rem;
+  --space-50: 12.5rem;
+
+  /* Shape & Corner Radii */
+  --radius-pill: 9999px;
+  --radius-video-mobile: 1.5rem;
+  --radius-video-desktop: 2.5rem;
+  --radius-product-mobile: 2.25rem;
+  --radius-product-desktop: 3.125rem;
+  --radius-rating: 3.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-white);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-forest);
+}

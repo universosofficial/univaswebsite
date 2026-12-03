@@ -1,0 +1,212 @@
+.scale-metrics {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: 5.5rem;
+  background: var(--color-accent);
+  color: var(--color-forest);
+  overflow: hidden;
+}
+
+.scale-metrics__inner {
+  width: 100%;
+  max-width: 89.0625rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.scale-metrics__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* Sculpted Orbital U Emblem on UnivasOS Logo Green */
+.scale-metrics__emblem-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.u-orbit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(13.5rem, 48vw, 17.5rem);
+  will-change: transform, opacity;
+}
+
+.u-orbit__glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 55%) 0%,
+    rgb(255 255 255 / 12%) 52%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.u-orbit__svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 36px rgb(7 30 20 / 16%));
+}
+
+.u-orbit__caption {
+  margin-top: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: rgb(7 30 20 / 72%);
+  text-transform: uppercase;
+}
+
+.scale-metrics__divider {
+  display: none;
+}
+
+/* Metrics Column */
+.scale-metrics__list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2.25rem;
+}
+
+.scale-metrics__item {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid rgb(7 30 20 / 14%);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.scale-metrics__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.scale-metrics__headline {
+  margin: 0;
+  color: var(--color-forest);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.scale-metrics__number,
+.scale-metrics__plus {
+  color: var(--color-forest);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.92;
+}
+
+.scale-metrics__number {
+  font-size: clamp(3.6rem, 12vw, 5.2rem);
+  letter-spacing: -0.03em;
+}
+
+.scale-metrics__plus {
+  font-size: clamp(3rem, 9.5vw, 4.4rem);
+  vertical-align: baseline;
+  color: var(--color-emerald);
+}
+
+.scale-metrics__unit {
+  letter-spacing: -0.04em;
+}
+
+.scale-metrics__label {
+  margin: 0.65rem 0 0;
+  color: rgb(7 30 20 / 78%);
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+/* Desktop Split Stage: Centered U -> Circles & Slides Left -> Metrics Reveal Right */
+@media (min-width: 52rem) {
+  .scale-metrics {
+    padding-block: 6rem;
+  }
+
+  .scale-metrics__inner {
+    padding-inline: 3rem;
+  }
+
+  .scale-metrics__stage {
+    display: grid;
+    grid-template-columns: minmax(15rem, 24rem) 1px minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4.75rem);
+  }
+
+  .u-orbit {
+    width: clamp(15rem, 24vw, 22rem);
+  }
+
+  .scale-metrics__divider {
+    display: block;
+    width: 1px;
+    height: clamp(22rem, 52vh, 30rem);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(7 30 20 / 16%) 18%,
+      rgb(7 30 20 / 34%) 50%,
+      rgb(7 30 20 / 16%) 82%,
+      transparent 100%
+    );
+    will-change: transform, opacity;
+  }
+
+  .scale-metrics__list {
+    gap: 2.5rem;
+  }
+
+  .scale-metrics__item {
+    padding-bottom: 2.5rem;
+    text-align: left;
+  }
+
+  .scale-metrics__headline {
+    font-size: clamp(3.1rem, 4.6vw, 5.25rem);
+    letter-spacing: -0.045em;
+  }
+
+  .scale-metrics__number {
+    font-size: clamp(4.6rem, 6.8vw, 7.6rem);
+  }
+
+  .scale-metrics__plus {
+    font-size: clamp(3.6rem, 5.4vw, 6.1rem);
+  }
+
+  .scale-metrics__label {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-orbit,
+  .scale-metrics__divider,
+  .scale-metrics__item {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}

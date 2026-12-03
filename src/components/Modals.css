@@ -1,0 +1,301 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(12px);
+  animation: modalFadeIn 200ms ease-out;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 2rem;
+  background: var(--color-forest);
+  border: 1px solid rgb(199 255 159 / 18%);
+  color: var(--color-white);
+  box-shadow: 0 32px 96px rgb(0 0 0 / 65%);
+  animation: modalSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 5;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 55%);
+  color: var(--color-white);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.modal-close:hover {
+  background: var(--color-black);
+  transform: scale(1.06);
+}
+
+.modal-hero {
+  padding: 2.5rem 2rem 2rem;
+}
+
+.modal-hero--careers {
+  background: var(--color-accent);
+  color: var(--color-black);
+}
+
+.modal-hero--careers em {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.modal-pill {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 12%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modal-hero h2 {
+  margin: 0.85rem 0 0.45rem;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.modal-tagline {
+  margin: 0;
+  font-size: 1.0625rem;
+  opacity: 0.88;
+  max-width: 34rem;
+}
+
+.modal-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.modal-platform-chip {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 12%);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.modal-metric-box {
+  padding: 1rem;
+  border-radius: 1.15rem;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  text-align: center;
+}
+
+.modal-metric-box strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-accent);
+  line-height: 1.05;
+}
+
+.modal-metric-box span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-muted-white);
+}
+
+.modal-overview {
+  margin: 0 0 1.5rem;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: rgb(255 255 255 / 84%);
+}
+
+.modal-subhead {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.modal-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.modal-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 86%);
+}
+
+.modal-check {
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.modal-btn:hover {
+  transform: translateY(-1px);
+}
+
+.modal-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-black);
+}
+
+.modal-btn--secondary {
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: rgb(255 255 255 / 6%);
+  color: var(--color-white);
+}
+
+/* Careers Modal */
+.roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+.role-row strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-muted-white);
+}
+
+.role-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.role-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.role-apply:hover {
+  background: var(--color-accent);
+}
+
+.modal-careers-note {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted-white);
+}
+
+.modal-careers-note a {
+  color: var(--color-accent);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 36rem) {
+  .modal-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .role-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

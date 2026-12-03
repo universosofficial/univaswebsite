@@ -1,0 +1,676 @@
+.products {
+  padding-block: 5rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.products__inner {
+  width: 100%;
+  max-width: 89.0625rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.products__title {
+  margin: 0 0 2rem;
+  font-size: var(--font-size-section-mobile);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.products__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.product-card {
+  display: flex;
+  min-height: 36rem;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: var(--radius-product-mobile);
+  background: var(--card-color);
+  border: 1px solid rgb(9 24 17 / 6%);
+  box-shadow: 0 24px 60px -28px rgb(9 24 17 / 12%);
+  color: var(--color-ink);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 34px 72px -28px rgb(9 24 17 / 18%);
+}
+
+.product-card--inverted {
+  color: var(--color-white);
+  border-color: rgb(255 255 255 / 8%);
+}
+
+.product-card__details {
+  padding: 1.75rem 1.5rem 0;
+}
+
+.product-card__header {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-card__logo {
+  width: auto;
+  max-width: 58%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.product-card__logo--watchdog {
+  max-height: 2.75rem;
+}
+
+.product-card__logo--callme {
+  max-height: 2.35rem;
+}
+
+.product-card__acquired {
+  margin: 1rem 0 0;
+  font-size: var(--font-size-metadata);
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.product-card__highlights {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  font-size: var(--font-size-metadata);
+  line-height: 1.42;
+  opacity: 0.85;
+}
+
+.product-card__highlights li + li {
+  margin-top: 0.35rem;
+}
+
+.product-card__updates {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(9 24 17 / 10%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 72%);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.5625rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.product-card--inverted .product-card__updates {
+  background: rgb(255 255 255 / 14%);
+  border-color: rgb(255 255 255 / 18%);
+  color: var(--color-white);
+}
+
+.product-card__updates:hover {
+  background: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.product-card--inverted .product-card__updates:hover {
+  background: rgb(255 255 255 / 24%);
+}
+
+.product-card__updates--desktop {
+  display: none;
+}
+
+.product-card__updates--mobile {
+  margin-top: 1rem;
+}
+
+/* Flush-Bottom Clean Real Product UI Preview Stage */
+.product-card__lower {
+  margin-top: auto;
+  padding: 2rem 1.25rem 0;
+}
+
+.ui-preview {
+  position: relative;
+  padding-top: 2.4rem;
+}
+
+/* Main Crisp White App Sheet (flush to card bottom) */
+.ui-sheet {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-radius: 1.35rem 1.35rem 0 0;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgb(15 23 42 / 8%);
+  border-bottom: 0;
+  box-shadow: 0 -10px 36px rgb(15 23 42 / 9%);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .ui-sheet {
+  transform: translateY(-4px);
+}
+
+.ui-sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ui-sheet__ref {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.ui-chip--green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ui-chip--blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ui-chip--purple {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+/* Floating Secondary Overlapping Card (like WeTransfer's crisp white floating card) */
+.ui-float {
+  position: absolute;
+  top: -0.35rem;
+  right: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgb(15 23 42 / 8%);
+  box-shadow: 0 14px 32px rgb(15 23 42 / 14%);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .ui-float {
+  transform: translateY(-6px);
+}
+
+.ui-float strong {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ui-float span {
+  display: block;
+  font-size: 0.68rem;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+.ui-float__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ui-float__dot--green {
+  background: #16a34a;
+}
+
+/* 1. Watchdog Deal Sheet */
+.ui-wd-person {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  border-radius: 0.9rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 0.8rem;
+}
+
+.ui-avatar {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ui-avatar--blue {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.ui-wd-person__info strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.ui-tick-blue {
+  color: #0284c7;
+}
+
+.ui-wd-person__info span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.ui-wd-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.2rem 0.85rem;
+}
+
+.ui-wd-summary small {
+  display: block;
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.ui-wd-summary strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ui-wd-fee {
+  text-align: right;
+}
+
+.ui-wd-fee strong {
+  color: #058c52;
+}
+
+.ui-btn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.68rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ui-btn-bar--blue {
+  background: #2b83ba;
+  color: #ffffff;
+}
+
+/* 2. CallMe Clean Mobile Screen */
+.ui-cm-torch {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.ui-cm-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.35rem 0 0.85rem;
+}
+
+.ui-cm-ring {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.ui-cm-ring--outer {
+  width: 6.4rem;
+  height: 6.4rem;
+  background: #ecfdf5;
+  margin-bottom: 0.65rem;
+}
+
+.ui-cm-ring--inner {
+  width: 4.7rem;
+  height: 4.7rem;
+  background: #d1fae5;
+}
+
+.ui-cm-orb {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  background: #059669;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgb(5 150 105 / 26%);
+}
+
+.ui-cm-center strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ui-cm-center span {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-top: 0.12rem;
+}
+
+.ui-cm-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ui-cm-pills span {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* 3. World Wide Security Clean Timeline Sheet */
+.ui-wws-globe {
+  color: #0071e3;
+  flex-shrink: 0;
+}
+
+.ui-wws-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ui-wws-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ui-wws-row--last {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ui-wws-check {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ui-wws-check--green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ui-wws-row strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.ui-wws-row span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 0.12rem;
+}
+
+/* 4. Virtual Human Clean Chat Sheet */
+.ui-vh-call-badge {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #7852e2;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ui-vh-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ui-vh-avatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
+}
+
+.ui-vh-header strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ui-vh-header span {
+  display: block;
+  font-size: 0.71rem;
+  color: #64748b;
+}
+
+.ui-vh-header .ui-chip {
+  margin-left: auto;
+}
+
+.ui-vh-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ui-bubble {
+  max-width: 88%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.ui-bubble--them {
+  align-self: flex-start;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.ui-bubble--me {
+  align-self: flex-end;
+  background: #7852e2;
+  color: #ffffff;
+  border-bottom-right-radius: 0.25rem;
+}
+
+/* Footer divider line ("More apps coming soon") */
+.products__more-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+}
+
+.products__more-line {
+  width: 3.5rem;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.products__more-line--left {
+  background: linear-gradient(90deg, transparent, rgb(9 24 17 / 22%));
+}
+
+.products__more-line--right {
+  background: linear-gradient(270deg, transparent, rgb(9 24 17 / 22%));
+}
+
+.products__more {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-muted-black);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .products {
+    padding-block: 6.5rem;
+  }
+
+  .products__inner {
+    padding-inline: 2.25rem;
+  }
+
+  .products__title {
+    margin-bottom: 3rem;
+    font-size: clamp(2.75rem, 5.2vw, var(--font-size-section));
+    line-height: 0.95;
+  }
+
+  .products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    min-height: 39rem;
+    border-radius: var(--radius-product-desktop);
+  }
+
+  .product-card__updates--desktop {
+    display: inline-flex;
+  }
+
+  .product-card__updates--mobile {
+    display: none;
+  }
+
+  .product-card__details {
+    padding: 2rem 2rem 0;
+  }
+
+  .product-card__lower {
+    padding: 2.25rem 2rem 0;
+  }
+
+  .ui-sheet {
+    padding: 1.4rem 1.45rem 1.75rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .products {
+    padding-block: 7.5rem;
+  }
+
+  .products__inner {
+    padding-inline: 3rem;
+  }
+
+  .products__title {
+    margin-bottom: 4rem;
+    font-size: var(--font-size-section);
+    line-height: 0.93;
+  }
+
+  .products__grid {
+    gap: 3rem;
+  }
+
+  .product-card {
+    min-height: 43rem;
+  }
+
+  .product-card__details {
+    padding: 2.5rem 2.5rem 0;
+  }
+
+  .product-card__lower {
+    padding: 2.5rem 2.5rem 0;
+  }
+
+  .product-card__header {
+    min-height: 2.75rem;
+  }
+
+  .product-card__updates {
+    font-size: 0.9375rem;
+  }
+
+  .products__more-wrap {
+    margin-top: 6.5rem;
+  }
+
+  .products__more {
+    font-size: 1.375rem;
+  }
+}

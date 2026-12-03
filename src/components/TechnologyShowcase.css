@@ -1,0 +1,250 @@
+.technologies {
+  padding-block: 5rem;
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+.technologies__inner {
+  width: 100%;
+  max-width: 89.0625rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.technologies__title {
+  margin: 0 0 2rem;
+  font-size: var(--font-size-section-mobile);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.technologies__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.technology-card {
+  display: flex;
+  min-height: 29rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: var(--radius-product-mobile);
+  padding: 2.5rem 1.75rem 1.25rem;
+  background: var(--color-forest-card);
+  box-shadow: 0 36px 80px -30px rgb(0 0 0 / 45%);
+  border: 1px solid rgb(199 255 159 / 12%);
+  text-align: center;
+  transition: border-color 260ms ease, transform 280ms ease;
+}
+
+.technology-card:hover {
+  border-color: rgb(199 255 159 / 34%);
+  transform: translateY(-3px);
+}
+
+.technology-card__copy {
+  max-width: 32rem;
+}
+
+.technology-card__tag {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgb(199 255 159 / 22%);
+  background: rgb(199 255 159 / 7%);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.technology-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-tool);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.technology-card__category {
+  margin: 0.5rem 0 0;
+  font-size: var(--font-size-metadata);
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 90%);
+}
+
+.technology-card__description {
+  margin: 0.9rem 0 0;
+  color: var(--color-muted-white);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+}
+
+.technology-card__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 13rem;
+  margin-top: 1rem;
+}
+
+.tech-svg {
+  width: 100%;
+  max-width: 22rem;
+  height: 100%;
+}
+
+/* SVG Motion Keyframes */
+.tech-float-slow {
+  animation: techFloat 4.6s ease-in-out infinite;
+}
+
+.tech-float-delay {
+  animation: techFloat 4.6s ease-in-out 1.4s infinite;
+}
+
+.tech-pulse {
+  animation: techPulse 2.4s ease-in-out infinite;
+}
+
+.tech-pulse-delay {
+  animation: techPulse 2.4s ease-in-out 1.2s infinite;
+}
+
+.tech-bar {
+  animation: techBar 1.7s ease-in-out infinite;
+}
+
+.tech-dash {
+  animation: techDash 1.6s linear infinite;
+}
+
+.tech-wave-1 {
+  animation: techFloat 3.6s ease-in-out infinite;
+}
+
+.tech-wave-2 {
+  animation: techFloat 3.6s ease-in-out 0.9s infinite;
+}
+
+@keyframes techFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes techPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes techBar {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.06); }
+}
+
+@keyframes techDash {
+  to { stroke-dashoffset: -24; }
+}
+
+.technologies__more-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+}
+
+.technologies__more-line {
+  width: 3.5rem;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.technologies__more-line--left {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 26%));
+}
+
+.technologies__more-line--right {
+  background: linear-gradient(270deg, transparent, rgb(255 255 255 / 26%));
+}
+
+.technologies__more {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 72%);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .technologies {
+    padding-block: 7.5rem;
+  }
+
+  .technologies__inner {
+    padding-inline: 3rem;
+  }
+
+  .technologies__title {
+    margin-bottom: 4rem;
+    font-size: var(--font-size-section);
+    line-height: var(--line-height-section);
+  }
+
+  .technologies__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .technology-card {
+    border-radius: var(--radius-video-desktop);
+    padding: 3rem 2.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .technologies__grid {
+    gap: 2.5rem;
+  }
+
+  .technology-card {
+    aspect-ratio: 1;
+    min-height: 0;
+    border-radius: var(--radius-product-desktop);
+  }
+
+  .technology-card__art {
+    height: 44%;
+  }
+
+  .technologies__more-wrap {
+    margin-top: 7rem;
+  }
+
+  .technologies__more {
+    font-size: 1.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-float-slow,
+  .tech-float-delay,
+  .tech-pulse,
+  .tech-pulse-delay,
+  .tech-bar,
+  .tech-dash,
+  .tech-wave-1,
+  .tech-wave-2 {
+    animation: none;
+  }
+}
